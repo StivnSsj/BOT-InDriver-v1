@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOT InDriver — Conduce Seguro, Filtra Mejor y Gana Más</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <meta name="description" content="Mantén la vista en el camino y las manos en el volante. Nuestro copiloto inteligente filtra y responde tus mejores viajes automáticamente según tus reglas y zonas.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Configuración de paleta limpia de movilidad inteligente -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            lime: '#A7F432',
+                            limeHover: '#95E320',
+                            forest: '#112A12',
+                            forestSoft: '#1B3E1D',
+                            surface: '#F7F9FA',
+                            card: '#FFFFFF',
+                            ink: '#0F172A',
+                            muted: '#475569',
+                            border: '#E2E8F0'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+                        'card-hover': '0 20px 40px -15px rgba(17, 42, 18, 0.12)',
+                        'lime-btn': '0 8px 24px -4px rgba(167, 244, 50, 0.55)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F9FA;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 85% 15%, rgba(167, 244, 50, 0.22) 0%, rgba(247, 249, 250, 0) 52%),
+                        linear-gradient(180deg, #FFFFFF 0%, #F7F9FA 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-lime selection:text-brand-forest">
+
+    <!-- ===================================================================== -->
+    <!-- 1. BARRA DE NAVEGACIÓN LIMPIA Y FIJA                                  -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo de Marca -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="logo.png" alt="Logo BOT InDriver" class="w-10 h-10 rounded-xl object-cover shadow-md shadow-brand-600/20 group-hover:scale-105 transition" />
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-lg tracking-tight text-brand-ink leading-none">
+                        BOT <span class="text-emerald-700">InDriver</span>
+                    </span>
+                    <span class="text-[11px] font-medium text-brand-muted mt-0.5">Copiloto de Conducción</span>
+                </div>
+            </a>
+
+            <!-- Navegación Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-brand-muted">
+                <a href="#proposito" class="hover:text-brand-forest transition-colors">Seguridad y Ganancias</a>
+                <a href="#modos" class="hover:text-brand-forest transition-colors">Modos de Manejo</a>
+                <a href="#testimonios" class="hover:text-brand-forest transition-colors">Opiniones</a>
+                <a href="#instalacion" class="hover:text-brand-forest transition-colors">Instalación Fácil</a>
+                <a href="#planes" class="hover:text-brand-forest transition-colors">Prueba Gratis</a>
+                <a href="#faq" class="hover:text-brand-forest transition-colors">Dudas</a>
+            </nav>
+
+            <!-- Botón Descargar -->
+            <a href="#" data-download-link class="inline-flex items-center gap-2 bg-brand-forest hover:bg-brand-forestSoft text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all active:scale-95 shadow-sm">
+                <svg class="w-4 h-4 text-brand-lime" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                <span>Descargar APK</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION: SEGURIDAD EN LA VÍA + RENTABILIDAD                   -->
+    <!-- ===================================================================== -->
+    <section class="hero-gradient pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Mensaje Humano y Propuesta Dual -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-brand-forest mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="hero-version-badge">Versión Oficial v1.0.0 • Android 8.0+ • 43.6 MB</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-brand-ink leading-[1.14] mb-5">
+                        Mantén la <span class="bg-brand-lime/70 px-2 rounded-lg text-brand-forest">vista en el camino</span> mientras tu copiloto asegura los mejores viajes.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Conducir mirando el teléfono o compitiendo por tocar la pantalla pone en riesgo tu vida y tu vehículo. Configura tus reglas una sola vez: <strong class="text-brand-ink">BOT InDriver</strong> filtra las carreras rentables y responde por ti para que manejes tranquilo y ganes más.
+                    </p>
+
+                    <!-- Botones Principales -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-7">
+                        <a href="#" data-download-link class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-forest font-extrabold text-base px-7 py-4 rounded-2xl shadow-lime-btn transition-all active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            <span>Descargar App Oficial</span>
+                        </a>
+
+                        <a href="#modos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brand-ink font-semibold text-sm sm:text-base px-6 py-4 rounded-2xl border border-brand-border shadow-sm transition-colors">
+                            <span>Conocer los Modos de Manejo</span>
+                        </a>
+                    </div>
+
+                    <!-- Pilares Rápidos -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs sm:text-sm font-medium text-brand-muted">
+                        <span class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</span>
+                            Menos distracciones al volante
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</span>
+                            Cero viajes a pérdida
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</span>
+                            Prueba gratis incluida
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Vista Clara y Amigable de Asistencia en Ruta -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[345px] rounded-[2.25rem] bg-white p-4 border border-brand-border shadow-soft">
+                        <!-- Cabecera del Panel -->
+                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-brand-border">
+                            <div class="flex items-center gap-2.5">
+                                <img src="logo.png" alt="Logo BOT InDriver" class="w-9 h-9 rounded-xl object-cover" />
+                                <div>
+                                    <p class="text-xs font-extrabold text-brand-ink">BOT InDriver asistente</p>
+                                    <p class="text-[11px] text-emerald-700 font-medium">Conducción manos libres</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Protegido</span>
+                        </div>
+
+                        <!-- Tarjeta Simulada de Viaje -->
+                        <div class="bg-brand-surface rounded-2xl p-4 border border-brand-border mb-3">
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span id="demo-price" class="text-2xl font-black text-brand-ink">$17.500</span>
+                                    <span id="demo-rate" class="ml-2 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">$2.840/km</span>
+                                </div>
+                                <span id="demo-pickup" class="text-xs font-semibold text-brand-muted bg-white px-2.5 py-1 rounded-lg border border-brand-border">A 600 m</span>
+                            </div>
+
+                            <div class="space-y-2 text-xs text-brand-muted mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
+                                    <p id="demo-origin" class="truncate text-brand-ink font-medium">C.C. Campanario • Recogida cercana</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+                                    <p id="demo-dest" class="truncate">Terminal de Transportes • Zona segura</p>
+                                </div>
+                            </div>
+
+                            <!-- Resultado de Decisión -->
+                            <div id="demo-status-banner" class="w-full py-2.5 px-3 rounded-xl bg-brand-lime text-brand-forest font-extrabold text-xs text-center flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Viaje aceptado sin soltar el volante</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-simulate-ride" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-xs font-semibold text-brand-ink transition-colors">
+                            Probar cómo filtra otra solicitud ↻
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PROPÓSITO CENTRAL: SEGURIDAD VIAL + RENTABILIDAD REAL              -->
+    <!-- ===================================================================== -->
+    <section id="proposito" class="py-16 sm:py-24 bg-white border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">La razón de ser de nuestro asistente</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-ink mt-2 mb-3">Tu seguridad en la vía y la rentabilidad de tu jornada</h2>
+                <p class="text-sm sm:text-base text-brand-muted">
+                    Creamos BOT InDriver para resolver los dos mayores problemas del conductor diario: el peligro de distraerse mirando el teléfono y el desgaste de hacer viajes mal pagos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Pilar 1: Seguridad Vial -->
+                <div class="rounded-3xl bg-brand-surface border border-brand-border p-7 sm:p-8 hover:shadow-card-hover transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-forest text-brand-lime flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-brand-ink mb-3">1. Prevención de accidentes y conducción tranquila</h3>
+                    <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-5">
+                        La mayoría de los incidentes urbanos ocurren en los 3 segundos en que el conductor baja la mirada para leer direcciones, calcular kilómetros y tocar rápido antes que otro compañero.
+                    </p>
+                    <ul class="space-y-3 text-sm text-brand-ink font-medium">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-lime text-brand-forest flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+                            <span><strong>Ojos siempre en el frente:</strong> No necesitas leer letras pequeñas mientras el tráfico avanza.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-lime text-brand-forest flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+                            <span><strong>Manos en el volante:</strong> El asistente selecciona y responde por ti según tus criterios previos.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-lime text-brand-forest flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+                            <span><strong>Zonas seguras delimitadas:</strong> Evita automáticamente destinos hacia sectores de alto riesgo sin tener que revisar el mapa conduciendo.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pilar 2: Rentabilidad -->
+                <div class="rounded-3xl bg-brand-surface border border-brand-border p-7 sm:p-8 hover:shadow-card-hover transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-lime text-brand-forest flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-brand-ink mb-3">2. Más ingresos netos y menos desgaste del vehículo</h3>
+                    <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-5">
+                        Trabajar más horas no siempre significa ganar más si aceptas carreras largas con tarifa baja o recogidas lejanas que queman gasolina sin producir.
+                    </p>
+                    <ul class="space-y-3 text-sm text-brand-ink font-medium">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-lime text-brand-forest flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+                            <span><strong>Cálculo exacto por kilómetro:</strong> Filtra al instante el pago real por km recorrido antes de aceptar.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-lime text-brand-forest flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+                            <span><strong>Control de distancia de recogida:</strong> Evita recorrer kilómetros gratis para buscar pasajeros lejanos.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-lime text-brand-forest flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+                            <span><strong>Velocidad en horas pico:</strong> Captura las mejores tarifas en segundos antes de que desaparezcan de la lista.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. MODOS DE MANEJO Y VENTAJAS PRÁCTICAS                               -->
+    <!-- ===================================================================== -->
+    <section id="modos" class="py-16 sm:py-24 bg-brand-surface border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Adaptado a cada momento de tu jornada</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-ink mt-2 mb-3">Modos de Manejo Inteligentes</h2>
+                <p class="text-sm sm:text-base text-brand-muted">
+                    No es lo mismo ir manejando en avenida que estar estacionado esperando una carrera larga. Elige el modo que mejor se adapte a tu situación.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Modo 1: Normal (Azul) -->
+    <div class="bg-blue-50/60 border border-blue-200 rounded-3xl p-7 shadow-soft hover:border-blue-400 transition flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-600/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-100 text-blue-700">
+                    Uso diario
+                </span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">Modo Normal</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Evalúa cada solicitud cruzando tu <strong class="text-blue-900">tarifa mínima por kilómetro</strong>, el tope máximo de recogida y tus zonas bloqueadas. Equilibra la frecuencia de viajes con la rentabilidad neta para mantener ingresos constantes sin desgastar el vehículo.
+            </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-blue-200/70 flex flex-wrap gap-2 text-[11px] font-semibold text-blue-700">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-100/80">Tarifa mín./km</span>
+            <span class="px-2.5 py-1 rounded-lg bg-blue-100/80">Radio de recogida</span>
+            <span class="px-2.5 py-1 rounded-lg bg-blue-100/80">Geocercas activas</span>
+        </div>
+    </div>
+
+    <!-- Modo 2: Distancias Cortas (Verde) -->
+    <div class="bg-emerald-50/60 border border-emerald-200 rounded-3xl p-7 shadow-soft hover:border-emerald-400 transition flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">
+                    Alta rotación
+                </span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">Solo Distancias Cortas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Descarta automáticamente viajes largos y recoge solo carreras de pocos kilómetros dentro de un <strong class="text-emerald-900">radio cercano</strong>. Multiplica la rotación de servicios por hora, reduce el gasto de combustible en trayectos vacíos y maximiza el ingreso por kilómetro recorrido.
+            </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-emerald-200/70 flex flex-wrap gap-2 text-[11px] font-semibold text-emerald-700">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100/80">Más carreras/hora</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100/80">Ahorro de gasolina</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100/80">Sin viajes largos</span>
+        </div>
+    </div>
+
+    <!-- Modo 3: Horas Pico (Rojo) -->
+    <div class="bg-rose-50/60 border border-rose-200 rounded-3xl p-7 shadow-soft hover:border-rose-400 transition flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-sm shadow-rose-600/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-100 text-rose-700">
+                    Doble tarifa/km
+                </span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">Modo Horas Pico</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Divide tus viajes mediante un <strong class="text-rose-900">umbral de distancia en kilómetros</strong>: aplica una tarifa base por kilómetro para trayectos cortos antes del límite y otra tarifa base distinta para recorridos largos que lo superen. Optimiza tus ganancias en tráfico pesado cobrando un margen mayor en distancias críticas sin dejar escapar carreras rentables.
+            </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-rose-200/70 flex flex-wrap gap-2 text-[11px] font-semibold text-rose-700">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100/80">Umbral en km</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100/80">Tarifa corto vs. largo</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100/80">Tráfico pesado</span>
+        </div>
+    </div>
+</div>
+
+            
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4.5. TESTIMONIOS Y CALIFICACIONES DE CONDUCTORES                      -->
+    <!-- ===================================================================== -->
+    <section id="testimonios" class="py-16 sm:py-24 bg-white border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Encabezado con Calificación Promedio y Botón para Comentar -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Experiencias reales en ruta</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-ink mt-2 mb-3">Lo que dicen los conductores que ya ruedan protegidos</h2>
+                    <p class="text-sm sm:text-base text-brand-muted">
+                        Cientos de compañeros en toda Colombia ya manejan más tranquilos sin despegar la vista de la vía y filtrando únicamente carreras rentables.
+                    </p>
+                </div>
+
+                <!-- Tarjeta Resumen de Calificación + Botón Abrir Formulario -->
+                <div class="bg-brand-surface border border-brand-border rounded-3xl p-5 flex flex-col sm:flex-row items-center gap-5 shrink-0">
+                    <div class="text-center sm:text-left">
+                        <div class="flex items-center justify-center sm:justify-start gap-2">
+                            <span id="avg-rating-score" class="text-3xl font-black text-brand-ink">4.9</span>
+                            <span class="text-sm font-semibold text-brand-muted">/ 5.0</span>
+                        </div>
+                        <div class="flex items-center justify-center sm:justify-start gap-1 text-amber-400 my-1" aria-label="Calificación promedio 4.9 de 5 estrellas">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p id="total-reviews-label" class="text-xs text-brand-muted font-medium">Basado en +180 conductores activos</p>
+                    </div>
+
+                    <button id="btn-toggle-review-form" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-forest hover:bg-brand-forestSoft text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-2xl transition-all active:scale-95">
+                        <svg class="w-4 h-4 text-brand-lime" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                        <span>Dejar mi opinión</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulario Interactivo para Dejar Reseña (Oculto por defecto) -->
+            <div id="review-form-container" class="hidden mb-10 bg-brand-surface border border-brand-border rounded-3xl p-6 sm:p-8 shadow-soft">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-ink">Comparte tu experiencia con BOT InDriver</h3>
+                        <p class="text-xs sm:text-sm text-brand-muted">Tu reseña ayuda a otros compañeros a conducir más seguros y mejorar sus ingresos.</p>
+                    </div>
+                    <button id="btn-close-review-form" type="button" aria-label="Cerrar formulario" class="w-8 h-8 rounded-full bg-white border border-brand-border text-brand-muted hover:text-brand-ink flex items-center justify-center font-bold">
+                        ✕
+                    </button>
+                </div>
+
+                <form id="review-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label for="rev-name" class="block text-xs font-bold text-brand-ink mb-1.5">Tu nombre</label>
+                        <input id="rev-name" type="text" required maxlength="40" placeholder="Ej. Andrés Gómez" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-ink focus:outline-none focus:border-brand-forest">
+                    </div>
+
+                    <div>
+                        <label for="rev-city" class="block text-xs font-bold text-brand-ink mb-1.5">Ciudad</label>
+                        <input id="rev-city" type="text" required maxlength="35" placeholder="Ej. Bogotá, Cali, Medellín..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-ink focus:outline-none focus:border-brand-forest">
+                    </div>
+
+                    <div>
+                        <label for="rev-vehicle" class="block text-xs font-bold text-brand-ink mb-1.5">Vehículo</label>
+                        <select id="rev-vehicle" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-ink focus:outline-none focus:border-brand-forest">
+                            <option value="Carro">Carro</option>
+                            <option value="Moto">Moto</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold text-brand-ink mb-1.5">Calificación</span>
+                        <div id="star-rating-picker" class="flex items-center gap-1.5 h-[42px] px-3 rounded-xl bg-white border border-brand-border">
+                            <button type="button" data-star="1" class="star-btn text-amber-400 hover:scale-110 transition-transform" aria-label="1 estrella">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </button>
+                            <button type="button" data-star="2" class="star-btn text-amber-400 hover:scale-110 transition-transform" aria-label="2 estrellas">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </button>
+                            <button type="button" data-star="3" class="star-btn text-amber-400 hover:scale-110 transition-transform" aria-label="3 estrellas">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </button>
+                            <button type="button" data-star="4" class="star-btn text-amber-400 hover:scale-110 transition-transform" aria-label="4 estrellas">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </button>
+                            <button type="button" data-star="5" class="star-btn text-amber-400 hover:scale-110 transition-transform" aria-label="5 estrellas">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </button>
+                        </div>
+                        <input id="rev-rating" type="hidden" value="5">
+                    </div>
+
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label for="rev-comment" class="block text-xs font-bold text-brand-ink mb-1.5">Tu comentario</label>
+                        <input id="rev-comment" type="text" required maxlength="240" placeholder="Cuéntanos cómo te ha ido manejando más seguro o filtrando viajes..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-ink focus:outline-none focus:border-brand-forest">
+                    </div>
+
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full py-2.5 px-5 rounded-xl bg-brand-lime hover:bg-brand-limeHover text-brand-forest font-extrabold text-sm shadow-sm transition-all active:scale-95">
+                            Publicar reseña
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Aviso visual de confirmación -->
+                <div id="review-feedback" class="hidden mt-4 px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-semibold">
+                    ¡Gracias por tu opinión! Tu calificación ya aparece publicada abajo.
+                </div>
+            </div>
+
+            <!-- Cuadrícula de 6 Reseñas Verificadas + Reseñas Nuevas -->
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Las tarjetas se renderizan dinámicamente desde el script para combinar las 6 base + las guardadas por el usuario -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. GUÍA DE INSTALACIÓN SIMPLE EN 3 PASOS                              -->
+    <!-- ===================================================================== -->
+    <section id="instalacion" class="py-16 sm:py-24 bg-white border-b border-brand-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Configuración en menos de 2 minutos</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-ink mt-2 mb-3">Cómo instalar y activar BOT InDriver</h2>
+            <p class="text-sm sm:text-base text-brand-muted">
+                Mira el video tutorial o sigue estos 3 pasos sencillos para dejar tu copiloto listo antes de salir a trabajar.
+            </p>
+        </div>
+
+        <!-- VIDEO TUTORIAL MP4 (En la raíz de tu página) -->
+        <div class="max-w-3xl mx-auto mb-12">
+            <div class="bg-brand-surface border border-brand-border rounded-3xl p-3 sm:p-4 shadow-soft">
+                <div class="rounded-2xl overflow-hidden bg-slate-900">
+                    <video
+                        class="w-full max-h-[520px] mx-auto block object-contain"
+                        controls
+                        playsinline
+                        preload="metadata">
+                        <source src="instalacion.mp4" type="video/mp4" />
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+                </div>
+                <div class="mt-3 px-2 py-1 flex flex-wrap items-center justify-between gap-2 text-xs text-brand-muted">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <span class="font-semibold text-brand-ink">✓ Instalación APK</span>
+                        <span class="font-semibold text-brand-ink">✓ Permiso Accesibilidad</span>
+                        <span class="font-semibold text-brand-ink">✓ Batería y Tarifas</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-emerald-700">Video guía completo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-5">
+            <!-- PASO 1 -->
+            <div class="bg-brand-surface border border-brand-border rounded-3xl p-6 sm:p-7">
+                <div class="flex items-start gap-4">
+                    <span class="w-10 h-10 rounded-2xl bg-brand-forest text-brand-lime font-black text-base flex items-center justify-center shrink-0">1</span>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-ink mb-1.5">Descarga e instala la aplicación</h3>
+                        <p class="text-sm text-brand-muted leading-relaxed">
+                            Toca el botón <strong class="text-brand-ink">Descargar App Oficial</strong> y abre el archivo APK descargado. Como es una herramienta externa que no pasa por Google Play Store, es normal que aparezca un aviso de <strong class="text-brand-ink">Google Play Protect</strong>: toca en <strong class="text-emerald-800">"Más detalles" &gt; "Instalar de todas formas"</strong> (o pausa Play Protect unos segundos en la Play Store) para completar la instalación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 2 (Clarificando que Ajustes Restringidos solo sale en algunos equipos) -->
+            <div class="bg-brand-surface border border-brand-border rounded-3xl p-6 sm:p-7">
+                <div class="flex items-start gap-4">
+                    <span class="w-10 h-10 rounded-2xl bg-brand-forest text-brand-lime font-black text-base flex items-center justify-center shrink-0">2</span>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-ink mb-1.5">Activa el servicio de Accesibilidad</h3>
+                        <p class="text-sm text-brand-muted leading-relaxed mb-3">
+                            Abre <strong class="text-brand-ink">BOT InDriver</strong> y toca el botón para activar el permiso de <strong class="text-brand-ink">Accesibilidad</strong> (en la sección <em>Apps descargadas</em> o <em>Servicios instalados</em>).
+                        </p>
+                        <div class="p-4 rounded-2xl bg-white border border-brand-border text-xs sm:text-sm text-brand-muted leading-relaxed">
+                            <p class="font-bold text-brand-ink mb-1">Nota según el modelo de tu celular:</p>
+                            <p>
+- En la mayoría de teléfonos se activa directamente con un toque.<br>
+- Solo en <strong class="text-brand-ink">algunos equipos con Android 13, 14 o 15</strong> aparece el aviso <em>"Configuración restringida"</em>: en ese caso, mantén presionado el ícono de la app &gt; <strong class="text-emerald-800">Información de la app</strong> &gt; activa <strong class="text-emerald-800">Permitir ajustes restringidos</strong> (al final de la pantalla o en los tres puntos ⋮ arriba) y vuelve a encender la accesibilidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 3 -->
+            <div class="bg-brand-surface border border-brand-border rounded-3xl p-6 sm:p-7">
+                <div class="flex items-start gap-4">
+                    <span class="w-10 h-10 rounded-2xl bg-brand-forest text-brand-lime font-black text-base flex items-center justify-center shrink-0">3</span>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-ink mb-1.5">Configura tus tarifas, modo de manejo y batería</h3>
+                        <p class="text-sm text-brand-muted leading-relaxed">
+                            Inicia sesión o crea tu cuenta, selecciona <strong class="text-emerald-800">Batería: Sin restricciones</strong> desde el botón de preferencias para que el teléfono no cierre el asistente en segundo plano, define tu tarifa mínima y elige tu modo de manejo favorito. ¡Listo para rodar seguro!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- ===================================================================== -->
+    <!-- 6. PRUEBA GRATUITA Y PLAN MENSUAL                                     -->
+    <!-- ===================================================================== -->
+    <section id="planes" class="py-16 sm:py-24 bg-brand-surface border-b border-brand-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Sin riesgos ni letras pequeñas</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-ink mt-2 mb-3">Pruébalo gratis en tus propios turnos</h2>
+            <p class="text-sm sm:text-base text-brand-muted">Descarga la app hoy mismo, comprueba cómo cuida tu conducción y elige el plan que mejor se adapte a tu jornada.</p>
+        </div>
+
+        <!-- Cuadrícula 2x2: Arriba (Gratis + 7 días) | Abajo (15 días + 30 días) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto items-stretch">
+            <!-- 1. Prueba Gratuita (Arriba izquierda) -->
+            <div class="bg-white border border-brand-border rounded-3xl p-7 sm:p-8 shadow-soft flex flex-col justify-between">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-brand-muted text-xs font-bold mb-4">Para conocer la app</span>
+                    <h3 class="text-2xl font-extrabold text-brand-ink mb-1">Prueba Gratuita</h3>
+                    <p class="text-sm text-brand-muted mb-6">Regístrate dentro de la aplicación y prueba todos los modos de manejo sin costo inicial.</p>
+
+                    <div class="mb-6">
+                        <span class="text-4xl font-black text-brand-ink">$0</span>
+                        <span class="text-sm text-brand-muted ml-1">/ activación inicial</span>
+                    </div>
+
+                    <ul class="space-y-3 text-sm text-brand-ink mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <span>Todos los modos de manejo habilitados</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <span>Filtros de tarifa mínima, $/km y zonas restringidas</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <span>Soporte personalizado por WhatsApp</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#" data-download-link class="w-full py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-brand-ink font-bold text-sm text-center transition-colors">
+                    Descargar y Probar Gratis
+                </a>
+            </div>
+
+            <!-- 2. Plan Semanal 7 Días (Arriba derecha - Azul suave) -->
+            <div class="bg-sky-50/70 border border-sky-200/80 rounded-3xl p-7 sm:p-8 shadow-soft flex flex-col justify-between">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold mb-4">7 Días • Flexible</span>
+                    <h3 class="text-2xl font-extrabold text-brand-ink mb-1">Plan Semanal</h3>
+                    <p class="text-sm text-brand-muted mb-6">Ideal para trabajar una semana completa con todos los filtros activos.</p>
+
+                    <div class="mb-6">
+                        <span class="text-4xl font-black text-brand-ink">$7.000</span>
+                        <span class="text-sm text-brand-muted ml-1">COP / 7 días</span>
+                    </div>
+
+                    <ul class="space-y-3 text-sm text-brand-ink mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-sky-600 font-bold">✓</span>
+                            <span>Uso ilimitado durante 7 días</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-sky-600 font-bold">✓</span>
+                            <span>Los 3 modos de manejo incluidos</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-sky-600 font-bold">✓</span>
+                            <span>Activación rápida por Nequi o Transferencia Bancaria</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#" data-whatsapp-link data-whatsapp-msg="Hola, quiero activar el Plan Semanal (7 días) de BOT InDriver." class="w-full py-3.5 px-5 rounded-2xl bg-brand-lime hover:bg-brand-limeHover text-brand-forest font-extrabold text-sm text-center shadow-lime-btn transition-all active:scale-95">
+                    Activar Plan Semanal
+                </a>
+            </div>
+
+            <!-- 3. Plan Quincenal 15 Días (Abajo izquierda - Verde suave) -->
+            <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-3xl p-7 sm:p-8 shadow-soft flex flex-col justify-between">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-4">15 Días • Equilibrado</span>
+                    <h3 class="text-2xl font-extrabold text-brand-ink mb-1">Plan Quincenal</h3>
+                    <p class="text-sm text-brand-muted mb-6">Ahorra frente al pago semanal y mantén tu ritmo sin interrupciones.</p>
+
+                    <div class="mb-6">
+                        <span class="text-4xl font-black text-brand-ink">$13.000</span>
+                        <span class="text-sm text-brand-muted ml-1">COP / 15 días</span>
+                    </div>
+
+                    <ul class="space-y-3 text-sm text-brand-ink mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <span>Uso ilimitado durante 15 días</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <span>Actualizaciones de compatibilidad</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <span>Activación rápida por Nequi o Transferencia Bancaria</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#" data-whatsapp-link data-whatsapp-msg="Hola, quiero activar el Plan Quincenal (15 días) de BOT InDriver." class="w-full py-3.5 px-5 rounded-2xl bg-brand-lime hover:bg-brand-limeHover text-brand-forest font-extrabold text-sm text-center shadow-lime-btn transition-all active:scale-95">
+                    Activar Plan Quincenal
+                </a>
+            </div>
+
+            <!-- 4. Plan Mensual 30 Días (Abajo derecha - Diseño oscuro brand-forest) -->
+            <div class="bg-brand-forest text-white rounded-3xl p-7 sm:p-8 shadow-xl flex flex-col justify-between relative">
+                <div class="absolute -top-3.5 right-6 bg-brand-lime text-brand-forest text-[11px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+                    Recomendado
+                </div>
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-brand-lime text-xs font-bold mb-4">30 Días • Licencia Completa</span>
+                    <h3 class="text-2xl font-extrabold text-white mb-1">Plan Mensual</h3>
+                    <p class="text-sm text-emerald-100/80 mb-6">Se recupera con apenas un par de viajes buenos asegurados en tu jornada.</p>
+
+                    <div class="mb-6">
+                        <span class="text-4xl font-black text-white">$25.000</span>
+                        <span class="text-sm text-emerald-100/80 ml-1">COP / 30 días</span>
+                    </div>
+
+                    <ul class="space-y-3 text-sm text-emerald-50 mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-brand-lime font-bold">✓</span>
+                            <span>Uso ilimitado durante 30 días</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-brand-lime font-bold">✓</span>
+                            <span>Actualizaciones continuas de compatibilidad</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-brand-lime font-bold">✓</span>
+                            <span>Activación rápida por Nequi o Transferencia Bancaria</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#" data-whatsapp-link data-whatsapp-msg="Hola, quiero activar el Plan Mensual (30 días) de BOT InDriver." class="w-full py-3.5 px-5 rounded-2xl bg-brand-lime hover:bg-brand-limeHover text-brand-forest font-extrabold text-sm text-center shadow-lime-btn transition-all active:scale-95">
+                    Activar Plan Mensual
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. PREGUNTAS FRECUENTES (FAQ)                                         -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Respuestas claras</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-2">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-3">
+                <!-- FAQ 1 -->
+                <div class="bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-brand-ink hover:text-emerald-800 transition-colors">
+                        <span>¿Cómo ayuda realmente a evitar accidentes mientras manejo?</span>
+                        <span class="faq-icon text-emerald-700 text-xl font-bold">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-border pt-3">
+                        Cuando conduces sin asistente, cada solicitud nueva te obliga a mirar la pantalla, leer dirección de origen/destino, calcular el precio por kilómetro y presionar rápido antes de que otro conductor la tome. Con el BOT Inteligente activo, tú defines tus condiciones antes de arrancar y el copiloto responde por ti, permitiéndote mantener ambos ojos en la vía y las manos en el volante.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-brand-ink hover:text-emerald-800 transition-colors">
+                        <span>¿Es seguro para mi cuenta de conductor?</span>
+                        <span class="faq-icon text-emerald-700 text-xl font-bold">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-border pt-3">
+                        Sí. La aplicación no altera ni modifica los archivos internos de inDriver ni requiere root. Trabaja usando el servicio estándar de Accesibilidad de Android y simula tiempos de respuesta naturales para proteger la estabilidad de tu cuenta.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-brand-ink hover:text-emerald-800 transition-colors">
+                        <span>¿Funciona en segundo plano sin cerrarse?</span>
+                        <span class="faq-icon text-emerald-700 text-xl font-bold">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-border pt-3">
+                        Sí. Dentro de las preferencias de la app tienes un acceso directo para dejar la batería "Sin restricciones" (y activar "Inicio automático" en marcas como Xiaomi/Redmi), asegurando que la burbuja flotante se mantenga activa durante toda tu jornada sin consumir apenas batería ni datos.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-brand-ink hover:text-emerald-800 transition-colors">
+                        <span>¿En qué teléfonos es compatible?</span>
+                        <span class="faq-icon text-emerald-700 text-xl font-bold">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-border pt-3">
+                        Es compatible con cualquier teléfono Android 8.0 o superior (Samsung, Motorola, Xiaomi, Redmi, POCO, Realme, OPPO, Vivo, Huawei). No está disponible para iPhone (iOS) debido a las restricciones de accesibilidad de Apple.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. FOOTER + BOTÓN FLOTANTE DE WHATSAPP                                -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-brand-border bg-brand-surface py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-muted">
+            <div class="flex items-center gap-2.5">
+                <img src="logo.png" alt="Logo BOT InDriver" class="w-7 h-7 rounded-lg object-cover" />
+            <span class="font-bold text-brand-ink">BOT InDriver</span>
+            <span>• Copiloto independiente para conducción segura y rentable.</span>
+        </div>
+        <p>© <span id="current-year">2026</span> BOT InDriver. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="#" data-whatsapp-link data-whatsapp-msg="Hola, necesito ayuda o información sobre BOT InDriver." aria-label="Soporte por WhatsApp" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-4 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="hidden sm:inline">Soporte WhatsApp</span>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- CONFIGURACIÓN CENTRALIZADA E INTERACTIVIDAD                           -->
+    <!-- ===================================================================== -->
+    <script>
+        // ===================================================================
+        // EDITA AQUÍ TUS ENLACES REALES ANTES DE SUBIR LA PÁGINA
+        // ===================================================================
+        const CONFIG = {
+            // Enlace directo de descarga desde tu GitHub Release (Latest)
+            
+            APK_DOWNLOAD_URL: "https://github.com/StivnSsj/BOT-InDriver-v1/releases/download/v1.0.0/BOT-InDriver-v1.apk",
+            
+            // Tu número de WhatsApp con indicativo (ej. 573001234567)
+            WHATSAPP_NUMBER: "573168941953",
+            
+            // Texto de versión y precio mensual
+            APP_VERSION: "Versión Oficial v1.0.0 • Android 8.0+ • 43.6 MB",
+            MONTHLY_PRICE_TEXT: "$25.000"
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Asignar enlaces de descarga y textos configurables
+            document.querySelectorAll("[data-download-link]").forEach(btn => {
+                btn.href = CONFIG.APK_DOWNLOAD_URL;
+            });
+
+            const versionBadge = document.getElementById("hero-version-badge");
+            if (versionBadge) versionBadge.textContent = CONFIG.APP_VERSION;
+
+            const priceDisplay = document.getElementById("plan-price-display");
+            if (priceDisplay) priceDisplay.textContent = CONFIG.MONTHLY_PRICE_TEXT;
+
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+
+            // 2. Enlaces dinámicos de WhatsApp
+            document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
+                const msg = encodeURIComponent(link.getAttribute("data-whatsapp-msg") || "Hola, quiero información sobre BOT InDriver.");
+                link.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${msg}`;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            });
+
+            // 3. Simulador interactivo de viajes en el Hero
+            const sampleRides = [
+                {
+                    price: "$18.500",
+                    rate: "$2.840/km",
+                    pickup: "A 600 m",
+                    origin: "C.C. Campanario • Recogida cercana",
+                    dest: "Terminal de Transportes • Zona segura",
+                    accepted: true,
+                    statusText: "Viaje aceptado sin soltar el volante"
+                },
+                {
+                    price: "$7.500",
+                    rate: "$1.150/km",
+                    pickup: "A 2.4 km",
+                    origin: "Parque Caldas • Recogida lejana",
+                    dest: "Destino fuera de tarifa mínima",
+                    accepted: false,
+                    statusText: "Descartado automáticamente • Sigue manejando tranquilo"
+                },
+                {
+                    price: "$24.000",
+                    rate: "$3.000/km",
+                    pickup: "A 450 m",
+                    origin: "Clínica La Estancia • Alta demanda",
+                    dest: "Aeropuerto • Ruta preferida",
+                    accepted: true,
+                    statusText: "Viaje rentable asegurado al instante"
+                }
+            ];
+
+            let rideIndex = 0;
+            const btnSimulate = document.getElementById("btn-simulate-ride");
+            if (btnSimulate) {
+                btnSimulate.addEventListener("click", () => {
+                    rideIndex = (rideIndex + 1) % sampleRides.length;
+                    const ride = sampleRides[rideIndex];
+
+                    document.getElementById("demo-price").textContent = ride.price;
+                    document.getElementById("demo-rate").textContent = ride.rate;
+                    document.getElementById("demo-pickup").textContent = ride.pickup;
+                    document.getElementById("demo-origin").textContent = ride.origin;
+                    document.getElementById("demo-dest").textContent = ride.dest;
+
+                    const banner = document.getElementById("demo-status-banner");
+                    const rateBadge = document.getElementById("demo-rate");
+
+                    if (ride.accepted) {
+                        banner.className = "w-full py-2.5 px-3 rounded-xl bg-brand-lime text-brand-forest font-extrabold text-xs text-center flex items-center justify-center gap-2 transition-all";
+                        banner.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${ride.statusText}</span>`;
+                        rateBadge.className = "ml-2 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800";
+                    } else {
+                        banner.className = "w-full py-2.5 px-3 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs text-center flex items-center justify-center gap-2 transition-all";
+                        banner.innerHTML = `<span>${ride.statusText}</span>`;
+                        rateBadge.className = "ml-2 text-xs font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700";
+                    }
+                });
+            }
+
+            // 4. Acordeón de Preguntas Frecuentes
+            document.querySelectorAll(".faq-toggle").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector(".faq-icon");
+                    const isOpen = !content.classList.contains("hidden");
+
+                    document.querySelectorAll(".faq-content").forEach(el => el.classList.add("hidden"));
+                    document.querySelectorAll(".faq-icon").forEach(el => el.textContent = "+");
+
+                    if (!isOpen) {
+                        content.classList.remove("hidden");
+                        icon.textContent = "−";
+                    }
+                });
+            });
+
+            // 5. Sección de Testimonios y Reseñas con Persistencia en localStorage
+            const STORAGE_KEY = "bot_indriver_user_reviews_v1";
+
+            const defaultReviews = [
+                {
+                    name: "Diana Marcela Ortiz",
+                    city: "Bogotá",
+                    vehicle: "Carro",
+                    tenure: "4 meses usando el bot",
+                    rating: 5,
+                    badge: "Cero distracciones en vía",
+                    comment: "Antes casi me choco dos veces en la Autopista Norte por mirar tarifas manejando. Ahora dejo el Modo Inteligente activo y solo miro el teléfono cuando ya aceptó un buen viaje."
+                },
+                {
+                    name: "Carlos Mendoza",
+                    city: "Medellín",
+                    vehicle: "Carro",
+                    tenure: "3 meses usando el bot",
+                    rating: 5,
+                    badge: "Mejor pago por kilómetro",
+                    comment: "Subí mi promedio diario casi un 30 % porque dejé de regalar gasolina en recogidas lejanas. El filtro por kilómetro descarta al instante las carreras mal pagadas."
+                },
+                {
+                    name: "Jhonatan Restrepo",
+                    city: "Cali",
+                    vehicle: "Carro",
+                    tenure: "2 meses usando el bot",
+                    rating: 5,
+                    badge: "Zonas seguras activas",
+                    comment: "Trabajo de noche y las restriccion de zonas me dan toda la tranquilidad del mundo. Bloqueé los sectores peligrosos y el asistente nunca me mete por allá sin tener que revisar el mapa."
+                },
+                {
+                    name: "Luis Fernando Torres",
+                    city: "Barranquilla",
+                    vehicle: "Moto",
+                    tenure: "5 meses usando el bot",
+                    rating: 5,
+                    badge: "Seguridad en moto",
+                    comment: "En moto mirar el celular en pleno tráfico es un peligro mortal. Con el bot configurado antes de arrancar, responde solo mis tarifas mínimas y voy concentrado al 100 en la vía."
+                },
+                {
+                    name: "Héctor Fabio Gómez",
+                    city: "Bucaramanga",
+                    vehicle: "Carro",
+                    tenure: "3 meses usando el bot",
+                    rating: 5,
+                    badge: "Horas pico rentables",
+                    comment: "El modo de hora pico es muy bueno, me permite una tarifa para distancias largas y otra para largas, permitiendo aumentar mis ganancias y no perder tiempo en trancones."
+                },
+                {
+                    name: "Sebastián Muñoz",
+                    city: "Popayán",
+                    vehicle: "Carro",
+                    tenure: "2 meses usando el bot",
+                    rating: 5,
+                    badge: "Estable todo el turno",
+                    comment: "Probé varios asistentes y todos se cerraban en Xiaomi. Este queda activo todo el día sin gastar batería y en dos carreras buenas ya se pagó la mensualidad, ademas el soporte suele responder rapido cuando hay problemas de instalación."
+                }
+            ];
+
+            function getStoredReviews() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function saveStoredReviews(list) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                } catch (_) {}
+            }
+
+            function getInitials(name) {
+                return name
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map(part => part[0]?.toUpperCase() || "")
+                    .join("") || "CI";
+            }
+
+            function escapeHTML(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            function buildStarsSVG(count) {
+                let html = "";
+                for (let i = 1; i <= 5; i++) {
+                    const colorClass = i <= count ? "text-amber-400" : "text-slate-300";
+                    html += `<svg class="w-4 h-4 ${colorClass} fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+                }
+                return html;
+            }
+
+            function renderReviews() {
+                const grid = document.getElementById("reviews-grid");
+                if (!grid) return;
+
+                const userReviews = getStoredReviews();
+                const allReviews = [...userReviews, ...defaultReviews];
+
+                grid.innerHTML = allReviews.map(rev => `
+                    <article class="bg-brand-surface border border-brand-border rounded-3xl p-6 flex flex-col justify-between hover:shadow-card-hover transition-shadow">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-1" aria-label="${rev.rating} de 5 estrellas">
+                                    ${buildStarsSVG(rev.rating)}
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                                    ✓ ${escapeHTML(rev.badge)}
+                                </span>
+                            </div>
+                            <p class="text-sm text-brand-ink leading-relaxed mb-5">
+                                "${escapeHTML(rev.comment)}"
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-brand-border flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-forest text-brand-lime font-extrabold text-xs flex items-center justify-center shrink-0">
+                                ${escapeHTML(getInitials(rev.name))}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-extrabold text-brand-ink truncate">${escapeHTML(rev.name)}</p>
+                                <p class="text-xs text-brand-muted truncate">
+                                    ${escapeHTML(rev.city)} • ${escapeHTML(rev.vehicle)} • ${escapeHTML(rev.tenure)}
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                `).join("");
+            }
+
+            // Control de apertura/cierre del formulario de reseña
+            const formContainer = document.getElementById("review-form-container");
+            const btnToggleForm = document.getElementById("btn-toggle-review-form");
+            const btnCloseForm = document.getElementById("btn-close-review-form");
+            const reviewForm = document.getElementById("review-form");
+            const ratingInput = document.getElementById("rev-rating");
+            const feedbackBanner = document.getElementById("review-feedback");
+
+            if (btnToggleForm && formContainer) {
+                btnToggleForm.addEventListener("click", () => {
+                    formContainer.classList.toggle("hidden");
+                    if (!formContainer.classList.contains("hidden")) {
+                        document.getElementById("rev-name")?.focus();
+                    }
+                });
+            }
+
+            if (btnCloseForm && formContainer) {
+                btnCloseForm.addEventListener("click", () => {
+                    formContainer.classList.add("hidden");
+                });
+            }
+
+            // Selector interactivo de 1 a 5 estrellas
+            const starButtons = document.querySelectorAll(".star-btn");
+            function updateStarPicker(selectedValue) {
+                if (ratingInput) ratingInput.value = String(selectedValue);
+                starButtons.forEach(btn => {
+                    const val = Number(btn.getAttribute("data-star"));
+                    if (val <= selectedValue) {
+                        btn.classList.remove("text-slate-300");
+                        btn.classList.add("text-amber-400");
+                    } else {
+                        btn.classList.remove("text-amber-400");
+                        btn.classList.add("text-slate-300");
+                    }
+                });
+            }
+
+            starButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const val = Number(btn.getAttribute("data-star")) || 5;
+                    updateStarPicker(val);
+                });
+            });
+
+            // Envío del formulario de nueva reseña
+            if (reviewForm) {
+                reviewForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById("rev-name")?.value.trim();
+                    const city = document.getElementById("rev-city")?.value.trim();
+                    const vehicle = document.getElementById("rev-vehicle")?.value || "Carro";
+                    const rating = Math.min(5, Math.max(1, Number(ratingInput?.value || 5)));
+                    const comment = document.getElementById("rev-comment")?.value.trim();
+
+                    if (!name || !city || !comment) return;
+
+                    const newReview = {
+                        name,
+                        city,
+                        vehicle,
+                        tenure: "Conductor verificado",
+                        rating,
+                        badge: "Opinión reciente",
+                        comment
+                    };
+
+                    const current = getStoredReviews();
+                    current.unshift(newReview);
+                    saveStoredReviews(current);
+                    renderReviews();
+
+                    reviewForm.reset();
+                    updateStarPicker(5);
+
+                    if (feedbackBanner) {
+                        feedbackBanner.classList.remove("hidden");
+                        setTimeout(() => feedbackBanner.classList.add("hidden"), 4000);
+                    }
+                });
+            }
+
+            renderReviews();
+        });
+    </script>
+</body>
+</html>
